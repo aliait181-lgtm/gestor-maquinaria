@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#1E1F21">
+<meta name="theme-color" content="#232A36">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Gestión de Mantenimiento</title>
 <style>
 /* ===== COLORES CORPORATIVOS (cambia aquí los códigos exactos si los tienes) ===== */
@@ -197,6 +199,83 @@ select.big,input.big{min-height:54px;font-size:18px}
 .vf-ok.sel{background:var(--ok);border-color:var(--ok);color:#fff}.vf-ko.sel{background:var(--ko);border-color:var(--ko);color:#fff}
 
 details summary{color:var(--g6);font-weight:600}
+/* =====================================================================
+   ESTILO B · CORPORATIVO CLARO (barra superior oscura + pestañas)
+   ===================================================================== */
+:root{--hd:#232A36;--hd2:#2F3846;--hdl:#465066;--ol:#F4F5F7;--bd:#DDE1E7;--tx:#1D2330;--mu:#5A6478;--g9:#1D2330;--g8:#232A36}
+html,body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14.5px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+.layout{flex-direction:column;min-height:100vh}
+.hd{background:var(--hd);color:#fff;min-height:56px;display:flex;align-items:center;gap:16px;padding:8px 24px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.hd .brand2{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;white-space:nowrap}
+.hd .lg{width:30px;height:30px;border:2px solid var(--o);color:var(--o);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.hd .sep{width:1px;height:24px;background:var(--hdl)}
+.hd .sp{flex:1}
+.hd .selserv{background:var(--hd2);color:#fff;border:1px solid var(--hdl);border-radius:4px;min-height:34px;font-size:13px;font-weight:600;padding:4px 10px}
+.hd .selserv option{color:#1D2330;background:#fff}
+.hd .b.o{background:var(--hd2);color:#fff;border-color:var(--hdl)}
+.hd .who2{display:flex;align-items:center;gap:10px;font-size:13px}
+.hd .av{width:30px;height:30px;border-radius:50%;background:var(--o);color:var(--hd);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px}
+.hd .who2 small{display:block;color:#AEB6C4;font-size:11.5px}
+.hd .hb{all:unset;cursor:pointer;color:#D3D8E2;font-size:13px;font-weight:600;padding:7px 10px;border-radius:4px;border:1px solid var(--hdl);display:inline-flex;align-items:center;gap:6px}
+.hd .hb:hover{background:var(--hd2);color:#fff}
+.tabsnav{background:#fff;border-bottom:1px solid var(--bd);display:flex;gap:2px;padding:0 16px;position:sticky;top:56px;z-index:19;overflow-x:auto;scrollbar-width:thin}
+.tabsnav>button,.tabsnav summary{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:13px 11px;color:var(--mu);font-weight:600;font-size:13.5px;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent}
+.tabsnav>button:hover,.tabsnav summary:hover{color:var(--tx);background:#F7F8FA}
+.tabsnav>button.on,.tabsnav details.on summary{color:var(--tx);box-shadow:inset 0 -3px 0 var(--o)}
+.tabsnav details{position:relative}
+.tabsnav summary::-webkit-details-marker{display:none}
+.tabsnav .menu{position:fixed;margin-top:2px;background:#fff;border:1px solid var(--bd);border-radius:6px;box-shadow:0 10px 28px rgba(20,25,35,.16);min-width:220px;padding:6px;z-index:30}
+.tabsnav .menu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:4px;font-weight:600;font-size:13.5px;color:var(--tx);width:calc(100% - 20px)}
+.tabsnav .menu button:hover,.tabsnav .menu button.on{background:#FDF0D9}
+.navb{margin-left:2px;min-width:20px;height:20px;font-size:11.5px}
+.main{background:var(--ol)}
+.pagehead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pagehead .sub{font-size:12px;color:var(--mu)}
+.pagehead h1{margin:2px 0 0;font-size:23px;font-weight:700}
+.content{padding:22px 28px 60px;max-width:1440px;margin:0 auto;width:100%}
+.card{border-radius:6px;box-shadow:none;border-color:var(--bd)}
+.card h3{border-left:0;padding-left:0;font-size:15px;font-weight:700}
+.kpis{gap:0;background:#fff;border:1px solid var(--bd);border-radius:6px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kpi{border:0;border-radius:0;border-top:0;box-shadow:inset -1px -1px 0 #E6E9EE;padding:15px 18px;display:flex;flex-direction:column-reverse;gap:4px}
+.kpi .n{font-size:28px;font-weight:700;color:var(--tx)}
+.kpi .l{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500;color:var(--mu);margin:0}
+.kpi .l .ic{color:#C77F00;width:17px;height:17px}
+.kpi.alert{border-top:0}.kpi.alert .n{color:var(--ko)}
+.kpi.fill{background:#fff}.kpi.fill .n{color:var(--tx)}.kpi.fill .l{color:var(--mu)}
+.kpi[onclick]:hover{box-shadow:inset -1px -1px 0 #E6E9EE,inset 0 -3px 0 var(--o);background:#FCFCFD}
+.btn{border-radius:4px;min-height:40px;font-weight:600;padding:7px 15px}
+.btn.sm{min-height:32px}
+input,select,textarea{border-radius:4px;border:1px solid #C9CFD8}
+.tw{border-radius:6px;border-color:var(--bd)}
+th{background:#F7F8FA;color:var(--mu);border-bottom:1px solid #E6E9EE;font-weight:600;text-transform:none;letter-spacing:0;font-size:12.5px}
+td{border-bottom:1px solid #EEF0F3}
+tr:nth-child(even) td{background:#fff}
+tr.click:hover td{background:#FFF8EC}
+.b{border-radius:4px;font-weight:600}
+.tabs button{border-radius:4px;border:1px solid #C9CFD8;font-weight:600}
+.tabs button.on{background:var(--hd);border-color:var(--hd);box-shadow:none}
+.tile{border-radius:6px;border-top:1px solid var(--bd);box-shadow:none}
+.tile:hover{border-top-color:var(--bd);box-shadow:inset 0 -3px 0 var(--o)}
+.tile.alert{border-top-color:var(--bd)}
+.job{border-radius:6px;border-left-width:4px}
+.bigbtn{border-radius:6px;border-left-width:4px}
+.mbox{border-radius:8px;border-top:4px solid var(--o)}
+.login{background:var(--hd);border-top:0}
+.lbox{border-radius:8px}
+.logo{border-radius:6px;background:var(--hd);border:2px solid var(--o);color:var(--o);width:52px;height:52px}
+.logo .ic{width:26px;height:26px}
+.ch-top{background:var(--hd);border-bottom:3px solid var(--o)}
+.ch-big{border-radius:10px}
+@media(max-width:900px){
+ .hd{padding:8px 12px;gap:10px;position:relative}
+ .hd .sep,.hd .who2 small{display:none}
+ .tabsnav{top:0;padding:0 6px}
+ .content{padding:14px}
+}
+@media print{.hd,.tabsnav{display:none!important}}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi .n{font-size:24px}.hd .who2 div{display:none}}
+
 .printhead{display:none}
 @media(max-width:900px){
  .layout{flex-direction:column}
@@ -344,7 +423,7 @@ const estBadge=e=>e==='OK'?badge(['OK','ok']):e==='NA'?badge(['N/A','gr']):e==='
 function itvBadge(d,est,corto){if(!d)return '<span class="muted">—</span>';const n=diasA(d);return badge([(est&&corto?'≈ ':'')+fD(d)+(n<0?' · vencida':n<=30?' · '+n+' d':'')+(est&&!corto?' · estimada':''),n<0?'ko':n<=30?'wa':'ok'])}
 const inp=(id,l,v,t,extra)=>`<label>${l}<input id="${id}" type="${t||'text'}" value="${esc(v??'')}" ${t==='number'?'step="any" inputmode="decimal"':''} ${extra||''}></label>`;
 const dl=pairs=>`<div class="dl">${pairs.map(([k,v])=>`<div><div class="k">${k}</div><div>${v===''||v==null?'—':v}</div></div>`).join('')}</div>`;
-const kpi=(n,l,cls,click)=>`<div class="kpi ${cls||''}" ${click?`onclick="${click}"`:''}><div class="n">${n}</div><div class="l">${l}</div></div>`;
+const kpi=(n,l,cls,click)=>`<div class="kpi ${cls||''}" ${click?`onclick="${click}"`:''}><div class="n">${n}</div><div class="l">${kpiIc(l)}${l}</div></div>`;
 const notFound=()=>'<div class="card empty">No se ha encontrado. <a href="#panel">Volver al panel</a></div>';
 function tabla(heads,rows,numCols,foot){numCols=numCols||[];const c=i=>numCols.includes(i)?'num':'';return `<div class="tw"><table><thead><tr>${heads.map((h,i)=>`<th class="${c(i)}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr ${r.c?`class="click" onclick="${r.c}"`:''}>${r.cells.map((x,i)=>`<td class="${c(i)}">${x??''}</td>`).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map((x,i)=>`<td class="${c(i)}">${x??''}</td>`).join('')}</tr></tfoot>`:''}</table></div>`}
 function toast(m,t){const d=document.createElement('div');d.className='t '+(t||'');d.textContent=m;el('toast').appendChild(d);setTimeout(()=>d.remove(),t==='ko'?5200:2600)}
@@ -406,7 +485,7 @@ function selServicio(cls){const L=S.servicios||[];if(L.length<2)return servNombr
 async function cambiarServicio(id){S.servicio=id;saveSess();_ultAv=null;TMP.ch=null;TMP.vf=null;closeModal();const h=homeView();history.replaceState(null,'','#'+h);await route();toast('Servicio: '+servNombre(),'ok')}
 function logout(){S.user=null;S.token=null;S.db=null;store.del(SKEY);closeModal();if(location.hash)history.replaceState(null,'',location.pathname+location.search);renderLogin()}
 function renderLogin(){
- el('app').innerHTML=`<div class="login"><form class="lbox" onsubmit="doLogin(event)"><div class="logo">🔧</div><h2 style="margin:0">Gestión de Mantenimiento</h2><div class="muted" style="margin-bottom:18px">Flota y maquinaria · Gestión de residuos</div>
+ el('app').innerHTML=`<div class="login"><form class="lbox" onsubmit="doLogin(event)"><div class="logo">${ico('taller')}</div><h2 style="margin:0">Gestión de Mantenimiento</h2><div class="muted" style="margin-bottom:18px">Flota y maquinaria · Gestión de residuos</div>
  <label>Usuario<input id="lU" autocomplete="username" autocapitalize="none" autocorrect="off" required></label>
  <label>Contraseña<input id="lP" type="password" autocomplete="current-password" required></label>
  <button class="btn" style="width:100%;margin-top:6px">Entrar</button>
@@ -420,7 +499,37 @@ const refresh=()=>renderShell();
 const homeView=()=>S.user&&S.user.rol==='MECANICO'?'taller':'panel';
 async function route(){if(!S.user)return renderLogin();if(CAMPO.includes(S.user.rol)){try{await API.load()}catch(e){if(!S.user)return;toast(e.message,'ko')}return S.user.rol==='VERIFICADOR'?renderVerif():renderChofer()}const home=homeView();const [v,p]=(location.hash.slice(1)||home).split('/');S.view=VIEWS[v]&&VIEWS[v].roles.includes(S.user.rol)?v:home;S.param=p?decodeURIComponent(p):null;try{await API.load()}catch(e){if(!S.user)return;toast(e.message,'ko')}window.scrollTo(0,0);renderShell()}
 window.addEventListener('hashchange',()=>{if(S.user)route()});
+const cerrarMas=e=>{document.querySelectorAll('.tabsnav details[open]').forEach(d=>{if(!e||e.type==='scroll'||!d.contains(e.target))d.open=false})};document.addEventListener('click',cerrarMas);window.addEventListener('scroll',cerrarMas,{passive:true});
 const ALL=['ADMIN','MECANICO','VISION'],AM=['ADMIN','MECANICO'],A=['ADMIN'];
+const ICP={
+ taller:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/>',
+ avisos:'<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+ panel:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+ recursos:'<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+ inspeccion:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ ots:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+ preventivo:'<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/>',
+ inventario:'<path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
+ itv:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ horas:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ informes:'<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>',
+ verificaciones:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ usuarios:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ servicios:'<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+ config:'<circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ euro:'<path d="M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10"/>',
+ ok:'<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/>',
+ refresh:'<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>',
+ salir:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ llave:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ mas:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
+};
+const ico=(k,st)=>ICP[k]?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${st?` style="${st}"`:''}>${ICP[k]}</svg>`:'';
+const KPI_IC=[[/aviso/i,'avisos'],[/operativ/i,'ok'],[/recurso|veh[ií]cul/i,'recursos'],[/externo/i,'taller'],[/\bOT|orden/i,'ots'],[/prevent/i,'preventivo'],[/ITV/,'itv'],[/garant/i,'shield'],[/material|stock|m[ií]nimo/i,'inventario'],[/coste|€|importe/i,'euro'],[/hora/i,'horas'],[/verific/i,'verificaciones']];
+const kpiIc=l=>{const x=KPI_IC.find(([r])=>r.test(String(l)));return x?ico(x[1]):''};
+const CORTO={avisos:'Avisos',recursos:'Vehículos',inspeccion:'Inspección',ots:'Órdenes de trabajo',preventivo:'Preventivo'};
+const MAS=['horas','verificaciones','usuarios','servicios','config'];
 const VIEWS={
  taller:{t:'Mi taller',i:'🧰',roles:AM,f:()=>vTaller()},
  avisos:{t:'Avisos de averías',i:'⚠',roles:AM,f:()=>vAvisos()},
@@ -447,11 +556,17 @@ function renderShell(){
  FREG.length=0;TMP.title=null;TMP.after=null;
  const v=VIEWS[S.view]||VIEWS.panel;let body='';
  try{body=v.f()}catch(e){console.error(e);body=`<div class="card">Error mostrando la pantalla: ${esc(e.message)}</div>`}
- const nav=Object.entries(VIEWS).filter(([k,x])=>!x.hidden&&x.roles.includes(S.user.rol)).map(([k,x])=>{const n=k==='avisos'?avisosPend().length:k==='taller'?misOTs().length+misPrev().length:0;return `<button class="${k===S.view||v.parent===k?'on':''}" onclick="go('${k}')"><span>${x.i}</span>${x.t}${n?`<i class="navb">${n}</i>`:''}</button>`}).join('');
- el('app').innerHTML=`<div class="layout"><aside class="side"><div class="brand"><b>🔧 Gestor de taller</b><small>${esc(servNombre()||'Romero Polo')}${S.server?' · v'+esc(S.version):''}</small></div><nav class="nav">${nav}</nav>
- <div class="who"><b>${esc(S.user.nombre)}</b><br>${ROLES[S.user.rol]}${S.server?'':' · modo local'}<br><a href="#" onclick="passModal();return false">Cambiar contraseña</a></div></aside>
- <div class="main"><div class="top"><h1>${esc(TMP.title||v.t)}</h1>${selServicio('noprint')}<span class="b o noprint">${esc(S.user.nombre)} · ${ROLES[S.user.rol]}</span><button class="btn sec sm noprint" onclick="route()" title="Actualizar datos">↻</button><button class="btn sec sm noprint" onclick="logout()">Salir</button></div>
- <div class="content"><div class="printhead"><b>${esc(S.db.config.empresa||'Romero Polo')}</b> · Gestión de mantenimiento · ${fD(today())}</div>${body}</div></div></div>`;
+ const vis=Object.entries(VIEWS).filter(([k,x])=>!x.hidden&&x.roles.includes(S.user.rol));
+ const isOn=k=>k===S.view||v.parent===k;
+ const bt=([k,x])=>{const n=k==='avisos'?avisosPend().length:k==='taller'?misOTs().length+misPrev().length:0;return `<button class="${isOn(k)?'on':''}" onclick="go('${k}')" title="${x.t}">${ico(k)}${(MAS.includes(k)?0:CORTO[k])||x.t}${n?`<i class="navb">${n}</i>`:''}</button>`};
+ const prim=vis.filter(([k])=>!MAS.includes(k)),mas=vis.filter(([k])=>MAS.includes(k));
+ const nav=prim.map(bt).join('')+(mas.length?`<details class="${mas.some(([k])=>isOn(k))?'on':''}" ontoggle="if(this.open){const r=this.querySelector('summary').getBoundingClientRect(),m=this.querySelector('.menu');m.style.top=r.bottom+'px';m.style.left=Math.min(r.left,innerWidth-240)+'px'}"><summary>${ico('mas')}Más ▾</summary><div class="menu">${mas.map(bt).join('')}</div></details>`:'');
+ const ini=String(S.user.nombre||S.user.usuario||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+ el('app').innerHTML=`<div class="layout"><header class="hd noprint"><div class="brand2"><span class="lg">${ico('taller')}</span>Gestión de Mantenimiento</div><span class="sep"></span>${selServicio()}<span class="sp"></span>
+ <div class="who2"><span class="av">${esc(ini)}</span><div>${esc(S.user.nombre)}<small>${ROLES[S.user.rol]}</small></div></div>
+ <button class="hb" onclick="passModal()" title="Cambiar contraseña" aria-label="Cambiar contraseña">${ico('llave')}</button><button class="hb" onclick="route()" title="Actualizar datos" aria-label="Actualizar datos">${ico('refresh')}</button><button class="hb" onclick="logout()">${ico('salir')}Salir</button></header>
+ <nav class="tabsnav noprint">${nav}</nav>
+ <div class="main"><div class="content"><div class="pagehead"><div class="grow"><div class="sub">${esc(servNombre()||'Romero Polo')} · ${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${esc(TMP.title||v.t)}</h1></div></div><div class="printhead"><b>${esc(S.db.config.empresa||'Romero Polo')}</b> · Gestión de mantenimiento · ${fD(today())}</div>${body}</div></div></div>`;
  if(TMP.after){const f=TMP.after;TMP.after=null;try{f()}catch(e){console.error(e)}}
 }
 function passModal(force){modal(force?'Elige tu contraseña':'Cambiar contraseña',`${force?'<p>Es tu primer acceso: cambia la contraseña provisional.</p>':''}<label>Contraseña actual<input type="password" id="pA" autocomplete="current-password"></label><label>Nueva contraseña (mín. 6)<input type="password" id="pN" autocomplete="new-password"></label><label>Repite la nueva<input type="password" id="pR" autocomplete="new-password"></label><div class="actions">${force?'':'<button class="btn sec" onclick="closeModal()">Cancelar</button>'}<button class="btn" onclick="cambiarPass()">Guardar</button></div>`)}
