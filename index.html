@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1E1F21">
-<title>Taller UTE Martorell</title>
+<title>Gestión de Mantenimiento</title>
 <style>
 /* ===== COLORES CORPORATIVOS (cambia aquí los códigos exactos si los tienes) ===== */
 :root{
@@ -406,7 +406,7 @@ function selServicio(cls){const L=S.servicios||[];if(L.length<2)return servNombr
 async function cambiarServicio(id){S.servicio=id;saveSess();_ultAv=null;TMP.ch=null;TMP.vf=null;closeModal();const h=homeView();history.replaceState(null,'','#'+h);await route();toast('Servicio: '+servNombre(),'ok')}
 function logout(){S.user=null;S.token=null;S.db=null;store.del(SKEY);closeModal();if(location.hash)history.replaceState(null,'',location.pathname+location.search);renderLogin()}
 function renderLogin(){
- el('app').innerHTML=`<div class="login"><form class="lbox" onsubmit="doLogin(event)"><div class="logo">🔧</div><h2 style="margin:0">Gestor de Taller</h2><div class="muted" style="margin-bottom:18px">UTE Martorell · Recogida de residuos</div>
+ el('app').innerHTML=`<div class="login"><form class="lbox" onsubmit="doLogin(event)"><div class="logo">🔧</div><h2 style="margin:0">Gestión de Mantenimiento</h2><div class="muted" style="margin-bottom:18px">Flota y maquinaria · Gestión de residuos</div>
  <label>Usuario<input id="lU" autocomplete="username" autocapitalize="none" autocorrect="off" required></label>
  <label>Contraseña<input id="lP" type="password" autocomplete="current-password" required></label>
  <button class="btn" style="width:100%;margin-top:6px">Entrar</button>
@@ -451,7 +451,7 @@ function renderShell(){
  el('app').innerHTML=`<div class="layout"><aside class="side"><div class="brand"><b>🔧 Gestor de taller</b><small>${esc(servNombre()||'Romero Polo')}${S.server?' · v'+esc(S.version):''}</small></div><nav class="nav">${nav}</nav>
  <div class="who"><b>${esc(S.user.nombre)}</b><br>${ROLES[S.user.rol]}${S.server?'':' · modo local'}<br><a href="#" onclick="passModal();return false">Cambiar contraseña</a></div></aside>
  <div class="main"><div class="top"><h1>${esc(TMP.title||v.t)}</h1>${selServicio('noprint')}<span class="b o noprint">${esc(S.user.nombre)} · ${ROLES[S.user.rol]}</span><button class="btn sec sm noprint" onclick="route()" title="Actualizar datos">↻</button><button class="btn sec sm noprint" onclick="logout()">Salir</button></div>
- <div class="content"><div class="printhead"><b>${esc(S.db.config.empresa||'UTE Martorell')}</b> · Gestor de taller · ${fD(today())}</div>${body}</div></div></div>`;
+ <div class="content"><div class="printhead"><b>${esc(S.db.config.empresa||'Romero Polo')}</b> · Gestión de mantenimiento · ${fD(today())}</div>${body}</div></div></div>`;
  if(TMP.after){const f=TMP.after;TMP.after=null;try{f()}catch(e){console.error(e)}}
 }
 function passModal(force){modal(force?'Elige tu contraseña':'Cambiar contraseña',`${force?'<p>Es tu primer acceso: cambia la contraseña provisional.</p>':''}<label>Contraseña actual<input type="password" id="pA" autocomplete="current-password"></label><label>Nueva contraseña (mín. 6)<input type="password" id="pN" autocomplete="new-password"></label><label>Repite la nueva<input type="password" id="pR" autocomplete="new-password"></label><div class="actions">${force?'':'<button class="btn sec" onclick="closeModal()">Cancelar</button>'}<button class="btn" onclick="cambiarPass()">Guardar</button></div>`)}
